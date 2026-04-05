@@ -1,0 +1,292 @@
+/* ─── Settings page layout ───────────────────────────────────── */
+.settings-inner {
+  max-width: 640px !important;
+}
+
+.settings-page-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-teal-900);
+  margin-bottom: 4px;
+}
+
+/* ─── Error banner ───────────────────────────────────────────── */
+.settings-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: #fff1f1;
+  border: 1px solid #fca5a5;
+  color: #b91c1c;
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.settings-error svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ─── Sections ───────────────────────────────────────────────── */
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.settings-section__title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--color-slate-500);
+}
+
+/* ─── Card ───────────────────────────────────────────────────── */
+.settings-card {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(0,0,0,.06);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+/* ─── Row ────────────────────────────────────────────────────── */
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+}
+
+.settings-row + .settings-row,
+.settings-row + .settings-relative-block,
+.settings-relative-block + .settings-relative-block,
+.settings-relative-block + .settings-add-block,
+.settings-add-block + .settings-add-block {
+  border-top: 1px solid var(--color-slate-100);
+}
+
+.settings-row__meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.settings-row__label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-slate-500);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.settings-row__value {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-slate-900);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.settings-row__value--muted {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--color-slate-500);
+}
+
+.settings-row__actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* ─── Inline edit block ──────────────────────────────────────── */
+.settings-edit-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 20px 16px;
+}
+
+.settings-relative-block {
+  border-top: 1px solid var(--color-slate-100);
+}
+
+.settings-relative-block:first-child {
+  border-top: none;
+}
+
+/* ─── Input ──────────────────────────────────────────────────── */
+.settings-input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid var(--color-slate-300);
+  border-radius: var(--radius-sm);
+  font-size: 0.925rem;
+  font-family: var(--font-sans);
+  color: var(--color-slate-900);
+  background: var(--color-white);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.settings-input:focus {
+  border-color: var(--color-teal-500);
+  box-shadow: 0 0 0 3px rgba(59,130,160,.15);
+}
+
+/* ─── Edit/save/cancel controls ─────────────────────────────── */
+.edit-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-btn {
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.825rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  border: none;
+  transition: background 0.15s, color 0.15s, opacity 0.15s;
+}
+
+.edit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.edit-btn--save {
+  background: var(--color-teal-700);
+  color: var(--color-white);
+}
+
+.edit-btn--save:hover:not(:disabled) {
+  background: var(--color-teal-900);
+}
+
+.edit-btn--cancel {
+  background: var(--color-slate-100);
+  color: var(--color-slate-600);
+}
+
+.edit-btn--cancel:hover:not(:disabled) {
+  background: var(--color-slate-200);
+}
+
+.edit-btn--danger {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.edit-btn--danger:hover:not(:disabled) {
+  background: #fca5a5;
+}
+
+/* ─── Ghost action buttons (Edit / Remove) ───────────────────── */
+.ghost-btn {
+  background: none;
+  border: 1.5px solid var(--color-slate-300);
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  color: var(--color-slate-600);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.ghost-btn:hover {
+  border-color: var(--color-teal-300);
+  color: var(--color-teal-700);
+  background: var(--color-teal-50);
+}
+
+.ghost-btn--danger {
+  color: #b91c1c;
+  border-color: #fca5a5;
+}
+
+.ghost-btn--danger:hover {
+  background: #fff1f1;
+  border-color: #f87171;
+  color: #991b1b;
+}
+
+/* ─── Delete confirm ─────────────────────────────────────────── */
+.delete-confirm {
+  padding: 12px 20px 16px;
+  background: #fff8f8;
+  border-top: 1px solid #fee2e2;
+}
+
+.delete-confirm p {
+  font-size: 0.875rem;
+  color: var(--color-slate-700);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.delete-confirm strong {
+  font-weight: 700;
+  color: var(--color-slate-900);
+}
+
+.delete-confirm__actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ─── Add relative ───────────────────────────────────────────── */
+.settings-add-block {
+  padding: 14px 20px;
+  border-top: 1px solid var(--color-slate-100);
+}
+
+.settings-add-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: none;
+  border: 1.5px dashed var(--color-slate-300);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  color: var(--color-teal-700);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  width: 100%;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.settings-add-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.settings-add-btn:hover {
+  border-color: var(--color-teal-500);
+  background: var(--color-teal-50);
+}
+
+/* ─── Limit note ─────────────────────────────────────────────── */
+.settings-limit-note {
+  padding: 12px 20px;
+  font-size: 0.82rem;
+  color: var(--color-slate-400);
+  border-top: 1px solid var(--color-slate-100);
+}

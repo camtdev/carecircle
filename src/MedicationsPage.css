@@ -1,0 +1,230 @@
+/* ─── Page layout ────────────────────────────────────────────── */
+.meds-page {
+  max-width: 720px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ─── List card ──────────────────────────────────────────────── */
+.meds-list-card {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(0,0,0,.06);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.meds-list-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--color-slate-100);
+}
+
+.meds-list-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-teal-900);
+  line-height: 1.2;
+}
+
+.meds-list-meta {
+  font-size: 0.82rem;
+  color: var(--color-slate-500);
+  margin-top: 3px;
+}
+
+/* ─── Empty state ────────────────────────────────────────────── */
+.meds-empty {
+  padding: 40px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.meds-empty svg {
+  width: 32px;
+  height: 32px;
+  color: var(--color-slate-300);
+  margin-bottom: 4px;
+}
+
+.meds-empty p {
+  font-size: 0.875rem;
+  color: var(--color-slate-500);
+  line-height: 1.5;
+}
+
+.meds-empty strong {
+  font-weight: 600;
+  color: var(--color-slate-700);
+}
+
+/* ─── Medication list ────────────────────────────────────────── */
+.meds-list {
+  list-style: none;
+}
+
+.med-item {
+  padding: 16px 20px;
+  border-top: 1px solid var(--color-slate-100);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.med-item:first-child {
+  border-top: none;
+}
+
+/* ─── Med item layout ────────────────────────────────────────── */
+.med-item__main {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.med-item__top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.med-item__identity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.med-item__name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-slate-900);
+}
+
+/* ─── Dosage badge ───────────────────────────────────────────── */
+.med-dosage-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 100px;
+  background: var(--color-teal-100);
+  color: var(--color-teal-700);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ─── Refill status badge ────────────────────────────────────── */
+.med-refill-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 100px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.med-refill-status svg {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+}
+
+.med-refill-status--red     { background: #fee2e2; color: #b91c1c; }
+.med-refill-status--amber   { background: var(--color-amber-100); color: #92400e; }
+.med-refill-status--green   { background: #dcfce7; color: #15803d; }
+.med-refill-status--neutral { background: var(--color-slate-100); color: var(--color-slate-500); }
+
+/* ─── Detail row ─────────────────────────────────────────────── */
+.med-item__detail-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ─── Frequency badge ────────────────────────────────────────── */
+.med-freq-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-slate-600);
+}
+
+.med-freq-badge svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  color: var(--color-slate-400);
+}
+
+/* ─── Prescription type badge ────────────────────────────────── */
+.med-rx-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 100px;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.med-rx-badge--nhs     { background: #dbeafe; color: #1d4ed8; }
+.med-rx-badge--private { background: #faf5ff; color: #7e22ce; }
+
+/* ─── Provider row (GP + pharmacy) ──────────────────────────── */
+.med-item__provider-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.med-item__provider-detail {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--color-slate-500);
+}
+
+.med-item__provider-detail svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+/* ─── Notes ──────────────────────────────────────────────────── */
+.med-item__notes {
+  font-size: 0.82rem;
+  color: var(--color-slate-500);
+  font-style: italic;
+  line-height: 1.45;
+}
+
+/* ─── Actions ────────────────────────────────────────────────── */
+.med-item__actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 540px) {
+  .meds-list-header { flex-direction: column; align-items: stretch; }
+  .cal-add-btn { justify-content: center; }
+  .med-item__top-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+}

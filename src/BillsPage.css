@@ -1,0 +1,313 @@
+/* ─── Page layout ────────────────────────────────────────────── */
+.bills-page {
+  max-width: 720px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ─── Category tabs ──────────────────────────────────────────── */
+.bills-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.bills-tab {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-slate-300);
+  background: var(--color-white);
+  color: var(--color-slate-500);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.bills-tab svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.bills-tab:hover {
+  border-color: var(--color-teal-300);
+  color: var(--color-teal-700);
+  background: var(--color-teal-50);
+}
+
+.bills-tab--active {
+  background: var(--color-teal-700);
+  border-color: var(--color-teal-700);
+  color: var(--color-white);
+  box-shadow: 0 2px 8px rgba(30,98,128,.20);
+}
+
+.bills-tab--active:hover {
+  background: var(--color-teal-900);
+  border-color: var(--color-teal-900);
+  color: var(--color-white);
+}
+
+/* ─── List card ──────────────────────────────────────────────── */
+.bills-list-card {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(0,0,0,.06);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.bills-list-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--color-slate-100);
+}
+
+.bills-list-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-teal-900);
+  line-height: 1.2;
+}
+
+.bills-list-meta {
+  font-size: 0.82rem;
+  color: var(--color-slate-500);
+  margin-top: 3px;
+}
+
+/* ─── Empty state ────────────────────────────────────────────── */
+.bills-empty {
+  padding: 40px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.bills-empty svg {
+  width: 32px;
+  height: 32px;
+  color: var(--color-slate-300);
+  margin-bottom: 4px;
+}
+
+.bills-empty p {
+  font-size: 0.875rem;
+  color: var(--color-slate-500);
+  line-height: 1.5;
+}
+
+.bills-empty strong {
+  font-weight: 600;
+  color: var(--color-slate-700);
+}
+
+/* ─── Bill list ──────────────────────────────────────────────── */
+.bills-list {
+  list-style: none;
+}
+
+.bill-item {
+  padding: 16px 20px;
+  border-top: 1px solid var(--color-slate-100);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bill-item:first-child {
+  border-top: none;
+}
+
+/* ─── Bill item layout ───────────────────────────────────────── */
+.bill-item__main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bill-item__top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.bill-item__identity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.bill-item__provider {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-slate-900);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bill-item__detail-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.bill-item__cost {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-slate-700);
+  font-variant-numeric: tabular-nums;
+}
+
+.bill-item__account {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--color-slate-500);
+}
+
+.bill-item__account svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.bill-item__notes {
+  font-size: 0.82rem;
+  color: var(--color-slate-500);
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.bill-item__actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* ─── Type badges ────────────────────────────────────────────── */
+.bill-type-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 100px;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Miscellaneous (free-text label) */
+.bill-type-badge--misc-type   { background: #f5f3ff; color: #5b21b6; }
+
+/* Utility */
+.bill-type-badge--gas         { background: #fff7ed; color: #c2410c; }
+.bill-type-badge--electricity { background: #fefce8; color: #a16207; }
+.bill-type-badge--water       { background: #eff6ff; color: #1d4ed8; }
+.bill-type-badge--broadband   { background: #faf5ff; color: #7e22ce; }
+.bill-type-badge--tv          { background: #eef2ff; color: #4338ca; }
+.bill-type-badge--phone       { background: var(--color-teal-100); color: var(--color-teal-700); }
+
+/* Insurance */
+.bill-type-badge--home     { background: #f0fdf4; color: #15803d; }
+.bill-type-badge--contents { background: #ecfdf5; color: #047857; }
+.bill-type-badge--car      { background: #eff6ff; color: #1d4ed8; }
+.bill-type-badge--life     { background: #fdf4ff; color: #7e22ce; }
+.bill-type-badge--health   { background: #fff1f2; color: #be123c; }
+.bill-type-badge--travel   { background: #fff7ed; color: #c2410c; }
+.bill-type-badge--other    { background: var(--color-slate-100); color: var(--color-slate-500); }
+
+/* ─── Renewal status badges ──────────────────────────────────── */
+.bill-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 100px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.bill-status svg {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+}
+
+.bill-status--red     { background: #fee2e2; color: #b91c1c; }
+.bill-status--amber   { background: var(--color-amber-100); color: #92400e; }
+.bill-status--green   { background: #dcfce7; color: #15803d; }
+.bill-status--neutral { background: var(--color-slate-100); color: var(--color-slate-500); }
+
+/* ─── Cost input with period toggle ─────────────────────────── */
+.bills-cost-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.bills-cost-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.bills-period-toggle {
+  display: flex;
+  border: 1.5px solid var(--color-slate-300);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.period-btn {
+  padding: 0 10px;
+  height: 38px;
+  background: var(--color-white);
+  border: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  color: var(--color-slate-500);
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+  white-space: nowrap;
+}
+
+.period-btn + .period-btn {
+  border-left: 1.5px solid var(--color-slate-300);
+}
+
+.period-btn--active {
+  background: var(--color-teal-700);
+  color: var(--color-white);
+}
+
+.period-btn:not(.period-btn--active):hover {
+  background: var(--color-slate-100);
+  color: var(--color-slate-700);
+}
+
+/* ─── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 540px) {
+  .bills-tabs { flex-direction: column; }
+  .bills-list-header { flex-direction: column; align-items: stretch; }
+  .cal-add-btn { justify-content: center; }
+  .bill-item__top-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+}
